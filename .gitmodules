@@ -1,0 +1,3 @@
+[submodule "typst-custom-outline"]
+	path = typst-custom-outline
+	url = https://git.tomplanche.com/tom/typst-custom-outline.git
