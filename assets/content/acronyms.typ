@@ -1,33 +1,107 @@
+#import "@local/clean-cnam-template:2.0.0": t
+
 #let acronyms-title = (
     fr: "Liste des acronymes et abréviations",
     en: "Acronyms and Abbreviations List",
 )
 
 #let acronyms = (
-    ([API], [Application Programming Interface, interface de programmation applicative]),
-    ([APM], [Application Performance Monitoring, supervision des performances applicatives]),
-    ([CDN], [Content Delivery Network, réseau de diffusion de contenu]),
-    ([CI/CD], [Continuous Integration / Continuous Deployment, intégration et déploiement continus]),
-    ([Cnam], [Conservatoire national des arts et métiers]),
-    ([CPU], [Central Processing Unit, processeur]),
-    ([DNS], [Domain Name System, système de noms de domaine]),
-    ([GC], [Garbage Collector, ramasse-miettes]),
-    ([gRPC], [google Remote Procedure Call, protocole d'appel de procédure à distance]),
-    ([HTTP], [HyperText Transfer Protocol, protocole de transfert hypertexte]),
-    ([JSON], [JavaScript Object Notation, format d'échange de données]),
-    ([JWT], [JSON Web Token, jeton d'authentification signé]),
-    ([ORM], [Object-Relational Mapping, correspondance objet-relationnel]),
-    ([p99], [99#super[e] centile de la distribution des latences]),
-    ([REST], [REpresentational State Transfer, style d'architecture d'API]),
-    ([RGPD], [Règlement général sur la protection des données]),
-    ([RPS], [Requests Per Second, requêtes par seconde]),
-    ([RTT], [Round-Trip Time, temps d'aller-retour réseau]),
-    ([SLA], [Service Level Agreement, engagement contractuel de niveau de service]),
-    ([SLI], [Service Level Indicator, indicateur de niveau de service]),
-    ([SLO], [Service Level Objective, objectif de niveau de service]),
-    ([SQL], [Structured Query Language, langage de requête structuré]),
-    ([TLS], [Transport Layer Security, protocole de chiffrement des échanges]),
-    ([TTFB], [Time To First Byte, temps jusqu'au premier octet]),
+    ([API], (
+        fr: [Application Programming Interface, interface de programmation applicative],
+        en: [Application Programming Interface],
+    )),
+    ([APM], (
+        fr: [Application Performance Monitoring, supervision des performances applicatives],
+        en: [Application Performance Monitoring],
+    )),
+    ([CDN], (
+        fr: [Content Delivery Network, réseau de diffusion de contenu],
+        en: [Content Delivery Network],
+    )),
+    ([CI/CD], (
+        fr: [Continuous Integration / Continuous Deployment, intégration et déploiement continus],
+        en: [Continuous Integration / Continuous Deployment],
+    )),
+    ([Cnam], (
+        fr: [Conservatoire national des arts et métiers],
+        en: [Conservatoire national des arts et métiers, French National Conservatory of Arts and Crafts],
+    )),
+    ([CPU], (
+        fr: [Central Processing Unit, processeur],
+        en: [Central Processing Unit],
+    )),
+    ([DNS], (
+        fr: [Domain Name System, système de noms de domaine],
+        en: [Domain Name System],
+    )),
+    ([GC], (
+        fr: [Garbage Collector, ramasse-miettes],
+        en: [Garbage Collector],
+    )),
+    ([gRPC], (
+        fr: [google Remote Procedure Call, protocole d'appel de procédure à distance],
+        en: [google Remote Procedure Call],
+    )),
+    ([HTTP], (
+        fr: [HyperText Transfer Protocol, protocole de transfert hypertexte],
+        en: [HyperText Transfer Protocol],
+    )),
+    ([JSON], (
+        fr: [JavaScript Object Notation, format d'échange de données],
+        en: [JavaScript Object Notation, data interchange format],
+    )),
+    ([JWT], (
+        fr: [JSON Web Token, jeton d'authentification signé],
+        en: [JSON Web Token, signed authentication token],
+    )),
+    ([ORM], (
+        fr: [Object-Relational Mapping, correspondance objet-relationnel],
+        en: [Object-Relational Mapping],
+    )),
+    ([p99], (
+        fr: [99#super[e] centile de la distribution des latences],
+        en: [99#super[th] percentile of the latency distribution],
+    )),
+    ([REST], (
+        fr: [REpresentational State Transfer, style d'architecture d'API],
+        en: [REpresentational State Transfer, API architectural style],
+    )),
+    ([RGPD], (
+        fr: [Règlement général sur la protection des données],
+        en: [Règlement général sur la protection des données, General Data Protection Regulation (GDPR)],
+    )),
+    ([RPS], (
+        fr: [Requests Per Second, requêtes par seconde],
+        en: [Requests Per Second],
+    )),
+    ([RTT], (
+        fr: [Round-Trip Time, temps d'aller-retour réseau],
+        en: [Round-Trip Time],
+    )),
+    ([SLA], (
+        fr: [Service Level Agreement, engagement contractuel de niveau de service],
+        en: [Service Level Agreement, contractual service level commitment],
+    )),
+    ([SLI], (
+        fr: [Service Level Indicator, indicateur de niveau de service],
+        en: [Service Level Indicator],
+    )),
+    ([SLO], (
+        fr: [Service Level Objective, objectif de niveau de service],
+        en: [Service Level Objective],
+    )),
+    ([SQL], (
+        fr: [Structured Query Language, langage de requête structuré],
+        en: [Structured Query Language],
+    )),
+    ([TLS], (
+        fr: [Transport Layer Security, protocole de chiffrement des échanges],
+        en: [Transport Layer Security, encryption protocol for network traffic],
+    )),
+    ([TTFB], (
+        fr: [Time To First Byte, temps jusqu'au premier octet],
+        en: [Time To First Byte],
+    )),
 )
 
 #let acronyms-abreviations-list = table(
@@ -35,6 +109,6 @@
     stroke: 0.5pt,
     inset: (x: 8pt, y: 6pt),
     align: (center + horizon, left + horizon),
-    table.header([*Acronyme*], [*Signification*]),
-    ..acronyms.flatten(),
+    table.header([*#t("acronym")*], [*#t("meaning")*]),
+    ..acronyms.map(((acronym, meaning)) => (acronym, t(meaning))).flatten(),
 )
