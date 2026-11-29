@@ -25,7 +25,7 @@
     equations: (level: 1, numbering: "(1.1)", appendix-numbering: "(A.1)"),
     outline: (depth: 2),
     // "Couverture conforme au modèle"
-    cover: (decorations: false, title: (size: 1.6em)),
+    cover: (decorations: false, title: (size: 1.6em), subtitle: (size: 1.25em, weight: 400)),
     render: (cover: memoire-cover),
 )
 

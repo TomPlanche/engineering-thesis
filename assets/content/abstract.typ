@@ -8,11 +8,12 @@
     (
         lang: "fr",
         body: [À rédiger.],
-        keywords: (),
+        // First proposal, from the subject: edit freely, 8 at most
+        keywords: ("dette technique", "migration", "TypeScript", "Node.js", "typage statique", "contrats d'API", "intégration continue", "Kubernetes"),
     ),
     (
         lang: "en",
         body: [To be written.],
-        keywords: (),
+        keywords: ("technical debt", "migration", "TypeScript", "Node.js", "static typing", "API contracts", "continuous integration", "Kubernetes"),
     ),
 )

@@ -62,6 +62,10 @@
     v(1fr)
 
     text(font: cover.title.font, weight: cover.title.weight, size: cover.title.size, fill: cover.title.color, cover.title.text)
+    if cover.subtitle.text not in (none, "") {
+        v(cover.spacing)
+        text(font: cover.subtitle.font, weight: cover.subtitle.weight, size: cover.subtitle.size, fill: cover.subtitle.color, cover.subtitle.text)
+    }
 
     v(1fr)
 

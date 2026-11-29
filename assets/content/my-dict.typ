@@ -2,11 +2,15 @@
 #import "./acronyms.typ": acronyms-title
 
 #let my-dict = (
-    // Cover page ("Modèle de couverture" of the guide). The cover itself comes from
-    // `memoire-cover` in the template: only the title of the thesis is written here.
+    // Cover page ("Modèle de couverture" of the guide). The cover itself is drawn by
+    // assets/content/cover.typ: only the title of the thesis is written here.
     title: (
         fr: "Reprise et modernisation de la plateforme Lineberty dans la stack technique d'Affluences",
         en: "Takeover and modernisation of the Lineberty platform within the Affluences technical stack",
+    ),
+    subtitle: (
+        fr: "Migration progressive des services backend vers TypeScript",
+        en: "Progressive migration of the backend services to TypeScript",
     ),
     // Jury. The FIP guide: "Font partie du jury un représentant du CFA, le tuteur
     // enseignant et le maître d'apprentissage". The president is not known yet.
@@ -111,31 +115,5 @@
     glossary-title: (
         fr: "Glossaire",
         en: "Glossary",
-    ),
-
-    // Body, after the plan of the guide (section 1.2 "Le corps du texte")
-    chapter-problems: (
-        fr: "Problèmes posés et travaux antérieurs",
-        en: "Problem statement and previous work",
-    ),
-    chapter-solutions: (
-        fr: "Solutions proposées",
-        en: "Proposed solutions",
-    ),
-    chapter-results: (
-        fr: "Résultats et discussion",
-        en: "Results and discussion",
-    ),
-    chapter-conclusion: (
-        fr: "Conclusion et perspectives",
-        en: "Conclusion and outlook",
-    ),
-    appendix-rse: (
-        fr: "Dimension RSE",
-        en: "Corporate social responsibility",
-    ),
-    appendix-international: (
-        fr: "Dimension internationale",
-        en: "International dimension",
     ),
 )

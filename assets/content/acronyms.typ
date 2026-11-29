@@ -7,18 +7,15 @@
     en: "List of Initialisms, Acronyms and Abbreviations",
 )
 
+// Terms of the Lineberty subject (topic-proposition/main.typ), in alphabetical order.
 #let acronyms = (
+    ([ADR], (
+        fr: [Architecture Decision Record, enregistrement de décision d'architecture],
+        en: [Architecture Decision Record],
+    )),
     ([API], (
         fr: [Application Programming Interface, interface de programmation applicative],
         en: [Application Programming Interface],
-    )),
-    ([APM], (
-        fr: [Application Performance Monitoring, supervision des performances applicatives],
-        en: [Application Performance Monitoring],
-    )),
-    ([CDN], (
-        fr: [Content Delivery Network, réseau de diffusion de contenu],
-        en: [Content Delivery Network],
     )),
     ([CI/CD], (
         fr: [Continuous Integration / Continuous Deployment, intégration et déploiement continus],
@@ -28,41 +25,41 @@
         fr: [Conservatoire national des arts et métiers],
         en: [Conservatoire national des arts et métiers, French National Conservatory of Arts and Crafts],
     )),
-    ([CPU], (
-        fr: [Central Processing Unit, processeur],
-        en: [Central Processing Unit],
+    ([DORA], (
+        fr: [DevOps Research and Assessment, programme de recherche sur la performance de livraison logicielle],
+        en: [DevOps Research and Assessment],
     )),
-    ([DNS], (
-        fr: [Domain Name System, système de noms de domaine],
-        en: [Domain Name System],
+    ([FIP], (
+        fr: [Formation d'ingénieurs en partenariat],
+        en: [Formation d'ingénieurs en partenariat, engineering degree through apprenticeship],
     )),
-    ([GC], (
-        fr: [Garbage Collector, ramasse-miettes],
-        en: [Garbage Collector],
+    ([GCP], (
+        fr: [Google Cloud Platform, plateforme d'informatique en nuage de Google],
+        en: [Google Cloud Platform],
     )),
-    ([gRPC], (
-        fr: [google Remote Procedure Call, protocole d'appel de procédure à distance],
-        en: [google Remote Procedure Call],
+    ([GKE], (
+        fr: [Google Kubernetes Engine, service Kubernetes géré de Google],
+        en: [Google Kubernetes Engine],
     )),
     ([HTTP], (
         fr: [HyperText Transfer Protocol, protocole de transfert hypertexte],
         en: [HyperText Transfer Protocol],
     )),
+    ([ISO/IEC], (
+        fr: [Organisation internationale de normalisation / Commission électrotechnique internationale],
+        en: [International Organization for Standardization / International Electrotechnical Commission],
+    )),
     ([JSON], (
         fr: [JavaScript Object Notation, format d'échange de données],
         en: [JavaScript Object Notation, data interchange format],
     )),
-    ([JWT], (
-        fr: [JSON Web Token, jeton d'authentification signé],
-        en: [JSON Web Token, signed authentication token],
+    ([LTS], (
+        fr: [Long-Term Support, version à support étendu],
+        en: [Long-Term Support],
     )),
-    ([ORM], (
-        fr: [Object-Relational Mapping, correspondance objet-relationnel],
-        en: [Object-Relational Mapping],
-    )),
-    ([p99], (
-        fr: [99#super[e] centile de la distribution des latences],
-        en: [99#super[th] percentile of the latency distribution],
+    ([MR], (
+        fr: [Merge Request, demande de fusion],
+        en: [Merge Request],
     )),
     ([REST], (
         fr: [REpresentational State Transfer, style d'architecture d'API],
@@ -72,37 +69,17 @@
         fr: [Règlement général sur la protection des données],
         en: [Règlement général sur la protection des données, General Data Protection Regulation (GDPR)],
     )),
-    ([RPS], (
-        fr: [Requests Per Second, requêtes par seconde],
-        en: [Requests Per Second],
+    ([RSE], (
+        fr: [Responsabilité sociétale des entreprises],
+        en: [Responsabilité sociétale des entreprises, Corporate Social Responsibility (CSR)],
     )),
-    ([RTT], (
-        fr: [Round-Trip Time, temps d'aller-retour réseau],
-        en: [Round-Trip Time],
+    ([SDK], (
+        fr: [Software Development Kit, kit de développement logiciel],
+        en: [Software Development Kit],
     )),
-    ([SLA], (
-        fr: [Service Level Agreement, engagement contractuel de niveau de service],
-        en: [Service Level Agreement, contractual service level commitment],
-    )),
-    ([SLI], (
-        fr: [Service Level Indicator, indicateur de niveau de service],
-        en: [Service Level Indicator],
-    )),
-    ([SLO], (
-        fr: [Service Level Objective, objectif de niveau de service],
-        en: [Service Level Objective],
-    )),
-    ([SQL], (
-        fr: [Structured Query Language, langage de requête structuré],
-        en: [Structured Query Language],
-    )),
-    ([TLS], (
-        fr: [Transport Layer Security, protocole de chiffrement des échanges],
-        en: [Transport Layer Security, encryption protocol for network traffic],
-    )),
-    ([TTFB], (
-        fr: [Time To First Byte, temps jusqu'au premier octet],
-        en: [Time To First Byte],
+    ([VM], (
+        fr: [Virtual Machine, machine virtuelle],
+        en: [Virtual Machine],
     )),
 )
 
