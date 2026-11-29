@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="never" default-locale="fr-FR">
+  <!--
+    Numeric style of the Cnam engineering thesis guide ("Guide pour la redaction du memoire
+    d'ingenieur", 2026-2027, section 3).
+
+    In the text: "Il a ete montre [1] que ...", "L'algorithme QML [3][5] ...".
+    In the bibliography, in order of first citation:
+      article:  DUMAY E., CHEFTEL J.C., 1986. Title. Journal, 6, 147-176.
+      book:     ADRIAN J., FRANGNE R., 1986. Title. Publisher, Place, 295 p.
+      chapter:  DRAPRON R., GODON B., 1987. Chapter. In Book. KRUGER J.E., Eds, Publisher, Place, 281-324.
+      thesis:   LORIENT D., 1977. Title. Genre, University, 182 p.
+  -->
+  <info>
+    <title>Cnam - memoire d'ingenieur (numerique)</title>
+    <id>cnam-memoire-numerique</id>
+    <author>
+      <name>Tom Planche</name>
+    </author>
+    <category citation-format="numeric"/>
+    <category field="engineering"/>
+    <updated>2026-11-29T00:00:00+00:00</updated>
+  </info>
+
+  <macro name="author">
+    <names variable="author">
+      <name name-as-sort-order="all" sort-separator=" " initialize-with="." delimiter=", " delimiter-precedes-last="always">
+        <name-part name="family" text-case="uppercase"/>
+      </name>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="publisher"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="editor">
+    <names variable="editor">
+      <name name-as-sort-order="all" sort-separator=" " initialize-with="." delimiter=", " delimiter-precedes-last="always">
+        <name-part name="family" text-case="uppercase"/>
+      </name>
+      <label form="short" prefix=", " text-case="capitalize-first"/>
+    </names>
+  </macro>
+
+  <macro name="year">
+    <choose>
+      <if variable="issued">
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+      </if>
+      <else>
+        <text term="no date" form="short"/>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="publisher">
+    <group delimiter=", ">
+      <text variable="publisher"/>
+      <text variable="publisher-place"/>
+    </group>
+  </macro>
+
+  <macro name="access">
+    <group delimiter=", ">
+      <text variable="URL"/>
+      <group delimiter=" ">
+        <text term="accessed"/>
+        <date variable="accessed" form="text"/>
+      </group>
+    </group>
+  </macro>
+
+  <!-- One pair of brackets per reference, as in the guide: "[3][5]", not "[3, 5]". -->
+  <citation>
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout prefix="[" suffix="]" delimiter="][">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+
+  <bibliography entry-spacing="0" second-field-align="flush">
+    <layout suffix=".">
+      <text variable="citation-number" prefix="[" suffix="]"/>
+      <group delimiter=". ">
+        <group delimiter=", ">
+          <text macro="author"/>
+          <text macro="year"/>
+        </group>
+        <choose>
+          <!-- Journal article: Title. Journal, volume (bold), first-last pages. -->
+          <if type="article-journal article-magazine article-newspaper article" match="any">
+            <text variable="title"/>
+            <group delimiter=", ">
+              <text variable="container-title" form="short" font-style="italic"/>
+              <text variable="volume" font-weight="bold"/>
+              <text variable="page"/>
+            </group>
+          </if>
+          <!-- Chapter or conference paper: Chapter. In Book. EDITORS, Eds, Publisher, Place, pages. -->
+          <else-if type="chapter paper-conference entry-encyclopedia entry-dictionary" match="any">
+            <text variable="title"/>
+            <group delimiter=" ">
+              <text term="in" text-case="capitalize-first"/>
+              <text variable="container-title" font-style="italic"/>
+            </group>
+            <group delimiter=", ">
+              <text macro="editor"/>
+              <text macro="publisher"/>
+              <text variable="page"/>
+            </group>
+          </else-if>
+          <!-- Thesis: Title. Genre, University, number of pages. -->
+          <else-if type="thesis">
+            <text variable="title" font-style="italic"/>
+            <group delimiter=", ">
+              <text variable="genre"/>
+              <!-- A BibTeX `school` arrives as `authority`, a CSL-JSON one as `publisher`. -->
+              <choose>
+                <if variable="authority">
+                  <text variable="authority"/>
+                </if>
+                <else>
+                  <text variable="publisher"/>
+                </else>
+              </choose>
+              <text variable="number-of-pages" suffix=" p"/>
+            </group>
+          </else-if>
+          <!-- Web page: kept for completeness; the guide lists them apart, see `webography`. -->
+          <else-if type="webpage post post-weblog" match="any">
+            <text variable="title"/>
+            <text macro="access"/>
+          </else-if>
+          <!-- Book and everything else: Title. Publisher, Place, number of pages. -->
+          <else>
+            <text variable="title" font-style="italic"/>
+            <group delimiter=", ">
+              <text macro="publisher"/>
+              <text variable="number-of-pages" suffix=" p"/>
+            </group>
+          </else>
+        </choose>
+      </group>
+    </layout>
+  </bibliography>
+</style>

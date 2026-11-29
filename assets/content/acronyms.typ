@@ -1,8 +1,10 @@
 #import "@local/clean-cnam-template:2.0.0": t
 
+// Wording of the guide: "Liste de sigles, acronymes et abréviations avec leurs définitions".
+// A foreign acronym carries its French translation in the `fr` entry.
 #let acronyms-title = (
-    fr: "Liste des acronymes et abréviations",
-    en: "Acronyms and Abbreviations List",
+    fr: "Liste des sigles, acronymes et abréviations",
+    en: "List of Initialisms, Acronyms and Abbreviations",
 )
 
 #let acronyms = (
