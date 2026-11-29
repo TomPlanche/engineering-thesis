@@ -75,7 +75,11 @@
 
     text(weight: "bold")[JURY]
     v(0.3cm)
-    let members = extra.jury.members.filter(m => m not in (none, ""))
+    // A member is a name, or `(name, role)`: "Faten Atigui, tuteur enseignant"
+    let members = extra.jury.members
+        .filter(m => m not in (none, ""))
+        .map(m => if type(m) == dictionary { m.name + ", " + m.role } else { m })
+
     fields(
         (tr("cover-president"), or-blank(extra.jury.president)),
         (tr("cover-members"), if members.len() == 0 { blank } else { members.join(linebreak()) }),

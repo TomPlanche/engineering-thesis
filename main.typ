@@ -44,9 +44,14 @@
             specialty: "Informatique",
             track: "Informatique et systèmes d'information",
             defense-date: none,
+            // The FIP guide: "Font partie du jury un représentant du CFA, le tuteur
+            // enseignant et le maître d'apprentissage". The president is not known yet.
             jury: (
                 president: none,
-                members: (my-dict.jury-tutor, my-dict.jury-supervisor),
+                members: (
+                    (name: "Faten Atigui", role: my-dict.role-tutor),
+                    (name: "Luis Valdez", role: my-dict.role-supervisor),
+                ),
             ),
         ),
     ),

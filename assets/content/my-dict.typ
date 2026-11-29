@@ -12,15 +12,15 @@
         fr: "Migration progressive des services backend vers TypeScript",
         en: "Progressive migration of the backend services to TypeScript",
     ),
-    // Jury. The FIP guide: "Font partie du jury un représentant du CFA, le tuteur
-    // enseignant et le maître d'apprentissage". The president is not known yet.
-    jury-tutor: (
-        fr: "Faten Atigui, tuteur enseignant",
-        en: "Faten Atigui, academic tutor",
+    // Roles of the jury members. The names are the same in every language: they are
+    // written once, in main.typ (`info.extra.jury`).
+    role-tutor: (
+        fr: "tuteur enseignant",
+        en: "academic tutor",
     ),
-    jury-supervisor: (
-        fr: "Luis Valdez, maître d'apprentissage",
-        en: "Luis Valdez, apprenticeship supervisor",
+    role-supervisor: (
+        fr: "maître d'apprentissage",
+        en: "apprenticeship supervisor",
     ),
 
     // Labels of the cover (assets/content/cover.typ), worded after the guide's model.
