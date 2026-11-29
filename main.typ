@@ -281,7 +281,7 @@
 // standalone VMs (RD-1662, RD-1673 replicas and RAM/CPU), the place of open public venues
 // (accessibility of queues).
 
-= #tr[Dimension internationale de la migration][International dimension of the migration]
+= #tr[Normes et pratiques internationales de la modernisation logicielle][International standards and practices of software modernisation]
 
 // Guide annexe 2, at least 3 international sources. Leads from the subject: international
 // standards (ISO/IEC 25010 @iso25010, OpenAPI), practices of foreign companies (Stripe,
